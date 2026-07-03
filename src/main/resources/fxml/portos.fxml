@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<VBox spacing="0" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.dias.navios.ui.controller.PortoController">
+
+    <HBox alignment="CENTER_LEFT">
+        <padding><Insets top="12" right="16" bottom="8" left="16"/></padding>
+        <Label text="⚓  Gestão de Portos">
+            <font><Font size="20"/></font>
+        </Label>
+    </HBox>
+
+    <Separator/>
+
+    <ToolBar>
+        <Button text="＋  Novo Porto" onAction="#novo" prefHeight="30">
+            <tooltip><Tooltip text="Criar um novo porto"/></tooltip>
+        </Button>
+        <Separator orientation="VERTICAL"/>
+        <Button fx:id="btnEditar" text="✎  Editar" onAction="#editar" disable="true" prefHeight="30">
+            <tooltip><Tooltip text="Editar o porto selecionado (ou duplo-clique na tabela)"/></tooltip>
+        </Button>
+        <Button fx:id="btnApagar" text="🗑  Apagar" onAction="#apagar" disable="true" prefHeight="30">
+            <tooltip><Tooltip text="Apagar o porto selecionado"/></tooltip>
+        </Button>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="labelMensagem"/>
+    </ToolBar>
+
+    <Separator/>
+
+    <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+        <placeholder>
+            <Label text="Nenhum porto registado."/>
+        </placeholder>
+        <columns>
+            <TableColumn fx:id="colNome"   text="Nome"   prefWidth="220"/>
+            <TableColumn fx:id="colPais"   text="País"   prefWidth="180"/>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+</VBox>
